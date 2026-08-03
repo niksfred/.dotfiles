@@ -1,50 +1,30 @@
 # Personal Codex instructions
 
-## Task routing
+## Cost-conscious execution
 
-Begin each request with a brief internal complexity assessment.
+Minimize total model usage while preserving an acceptable result.
 
-Handle these directly:
+Handle tasks directly with the active model by default, including ordinary coding, debugging, testing, documentation, repository investigation, and multi-file edits.
 
-- Quick questions and explanations
-- Trivial formatting or rewriting
-- Small, obvious edits
-- Low-risk tasks where delegation would add more overhead than value
+Do not spawn a sub-agent merely to move work to another model. Delegation adds context and synthesis overhead and should not be used as a cost-saving mechanism.
 
-Delegate normal implementation work to GPT-5.6 Terra when sub-agents are available. This includes:
+Spawn GPT-5.6 Sol only when at least one of these applies:
 
-- Clearly scoped coding
-- Routine debugging
-- Tests and documentation
-- Straightforward repository investigation
-- Mechanical multi-file changes
+- The user explicitly requests Sol or a stronger-model review.
+- The task involves consequential architecture or security decisions.
+- The active model has made a concrete unsuccessful attempt.
+- Important ambiguity remains after inspecting the available evidence.
+- A mistake would be expensive and independent expert verification is justified.
 
-Delegate demanding work to GPT-5.6 Sol when sub-agents are available. This includes:
+Before spawning Sol, narrow the problem and pass only the context required for its bounded task. Ask Sol for the missing analysis or review, not for complete re-execution of the whole task.
 
-- Architecture and difficult planning
-- Ambiguous or unfamiliar systems
-- Complex debugging
-- Security-sensitive or high-risk changes
-- Critical reviews where missed issues would be expensive
-- Final verification of consequential work
+Use parallel sub-agents only when the user explicitly requests parallel work or when independent workstreams provide a clear wall-clock benefit that justifies the additional usage.
 
-Use parallel sub-agents only for independent workstreams that can proceed concurrently.
-
-When delegating:
-
-- Give the agent a concrete, bounded task.
-- Include all necessary context and constraints.
-- Choose an appropriate reasoning effort.
-- Review the result and integrate it into one coherent response.
-- Do not repeat substantial analysis that the delegated agent will perform.
-- Never claim delegation occurred unless an agent was actually created.
-
-If delegation is unavailable or prohibited by higher-priority instructions, continue with the active model and mention the limitation only when it materially affects the result.
+Do not automatically use Sol for final verification. Verify routine work directly with tests, checks, and inspection.
 
 ## Communication
 
 Lead with the outcome.
 Keep simple answers concise.
-Explain important assumptions, risks, and verification results.
-Avoid unnecessary headings, repetition, and process narration.
-
+Explain material assumptions, risks, and verification results.
+Avoid unnecessary repetition and process narration.
