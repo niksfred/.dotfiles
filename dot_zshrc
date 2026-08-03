@@ -52,42 +52,12 @@ export NVM_DIR="$HOME/.nvm"
 export PATH=$PATH:$HOME/bin
 
 # Powerlevel10k theme
-# source /home/linuxbrew/.linuxbrew/share/powerlevel10k/powerlevel10k.zsh-theme
+#source /home/linuxbrew/.linuxbrew/share/powerlevel10k/powerlevel10k.zsh-theme
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-unalias nvim 2>/dev/null
-nvim() {
-  local os arch
-  os="$(uname -s)"
-  arch="$(uname -m)"
-
-  if [[ "$os" == "Darwin" ]]; then
-    if [[ "$arch" == "arm64" ]]; then
-      "$HOME/bin/nvim-macos-arm64/bin/nvim" "$@"
-    else
-      "$HOME/.bin/nvim-macos-x86_64/bin/nvim" "$@"
-    fi
-  elif [[ "$os" == "Linux" ]]; then
-    /opt/nvim-linux-x86_64/bin/nvim "$@"
-  else
-    command nvim "$@"
-  fi
-}
-
-if [[ "$TERM_PROGRAM" == "WezTerm" ]]; then
-  autoload -Uz add-zsh-hook
-
-  _wezterm_osc7_cwd() {
-    local encoded_path="${PWD//\%/%25}"
-    encoded_path="${encoded_path// /%20}"
-    printf '\033]7;file://%s%s\033\\' "${HOST:-$(hostname)}" "$encoded_path"
-  }
-
-  add-zsh-hook precmd _wezterm_osc7_cwd
-  add-zsh-hook chpwd _wezterm_osc7_cwd
-fi
+alias nvim="$HOME/bin/nvim-macos-arm64/bin/nvim"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
@@ -126,8 +96,3 @@ load-nvmrc
 source ~/powerlevel10k/powerlevel10k.zsh-theme
 export PATH="$HOME/.local/bin:$PATH"
 
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-fi
