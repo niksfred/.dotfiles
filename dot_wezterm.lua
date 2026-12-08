@@ -34,6 +34,18 @@ if is_windows then
 	config.win32_system_backdrop = "Acrylic"
 end
 
+-- Persistent WezTerm multiplexer session on the Mac Mini.
+-- The remote machine must have Remote Login and the WezTerm app installed.
+config.ssh_domains = {
+	{
+		name = "mac-mini",
+		remote_address = "192.168.31.6",
+		username = "niksfred",
+		multiplexing = "WezTerm",
+		remote_wezterm_path = "/Applications/WezTerm.app/Contents/MacOS/wezterm",
+	},
+}
+
 -- Keys config
 config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
 config.keys = {
@@ -46,6 +58,14 @@ config.keys = {
 		key = "c",
 		mods = "LEADER",
 		action = wezterm.action.ActivateCopyMode,
+	},
+	{
+		key = "m",
+		mods = "LEADER",
+		action = wezterm.action.ShowLauncherArgs({
+			flags = "DOMAINS",
+			title = "Select a machine",
+		}),
 	},
 
 	-- Panes
